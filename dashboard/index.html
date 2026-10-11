@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>最高キャスト選出人数 ダッシュボード</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem; background: #fafafa; color: #222; }
+  h1 { font-size: 1.4rem; }
+  table { border-collapse: collapse; width: 100%; margin-bottom: 2rem; background: #fff; }
+  th, td { border: 1px solid #ddd; padding: 0.5rem 0.75rem; text-align: left; font-size: 0.9rem; }
+  th { background: #f0f0f0; }
+  .chart-box { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 2rem; max-width: 800px; }
+  .updated { color: #666; font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<h1>最高キャスト選出人数 ダッシュボード</h1>
+<p class="updated">生成日時: 2026-10-11 19:18:26 JST</p>
+
+<h2>最新状況</h2>
+<table>
+  <thead><tr><th>ラベル</th><th>タイトル</th><th>最新人数</th><th>最終確認</th></tr></thead>
+  <tbody>
+    <tr><td>とうか@SakuraSpa</td><td>「とうか」Sakura Spa - 吉原/ソープ｜シティヘブンネット</td><td>30</td><td>2026-10-11 19:18:25</td></tr>
+  </tbody>
+</table>
+
+<h2>推移グラフ</h2>
+<div class="chart-box"><canvas id="chart-0"></canvas></div>
+
+<script>
+const chartData = {"とうか@SakuraSpa": {"timestamps": ["2026-10-11 19:18:25"], "counts": [30]}};
+Object.entries(chartData).forEach(([label, data], idx) => {
+  const canvas = document.getElementById('chart-' + idx);
+  new Chart(canvas, {
+    type: 'line',
+    data: {
+      labels: data.timestamps,
+      datasets: [{
+        label: label,
+        data: data.counts,
+        borderColor: '#3366cc',
+        backgroundColor: 'rgba(51,102,204,0.1)',
+        spanGaps: true,
+        tension: 0.2,
+      }]
+    },
+    options: {
+      scales: { y: { beginAtZero: true } }
+    }
+  });
+});
+</script>
+</body>
+</html>
